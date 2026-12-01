@@ -1,0 +1,1 @@
+oxygen ignores var.days and always plans for 30 days (+1). Try other inputs than the defaults!

@@ -1,0 +1,1 @@
+the crew validation only checks the crew isn't empty: a habitat without commander gets through.

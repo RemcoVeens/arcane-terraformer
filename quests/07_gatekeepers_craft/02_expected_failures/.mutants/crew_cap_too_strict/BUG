@@ -1,0 +1,1 @@
+the crew_size validation refuses a crew of exactly 12 (< 12).

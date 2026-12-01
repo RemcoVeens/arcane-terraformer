@@ -1,0 +1,8 @@
+{
+  "station": "Jezero",
+  "gases": {
+    "co2": { "offset": -1.5, "unit": "ppm" },
+    "o2": { "offset": 0.2, "unit": "ppm" }
+  },
+  "maintainers": ["Noor", "Sana"]
+}

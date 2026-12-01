@@ -1,0 +1,1 @@
+the oxygen is off by one day: it forgets the reserve day (crew_size * days).

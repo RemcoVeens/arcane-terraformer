@@ -1,0 +1,1 @@
+a site with radiation exactly at max_radiation counts as unsafe (< instead of <=).

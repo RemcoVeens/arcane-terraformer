@@ -1,0 +1,19 @@
+# 🔮 The Scrying Pool — your answers.
+# Replace each ? with what the console shows you. Quotes around strings and
+# the exact spacing don't matter.
+
+# 1. How many DIFFERENT names are in local.crew_log?   (hint: toset, length)
+1 = ?
+
+# 2. What is the first element of tolist(toset(local.crew_log)) ?
+2 = ?
+
+# 3. local.raw_pressures holds strings. What is their total, as a number?
+#    (try tonumber on one; then try sum on all of them — what happens?)
+3 = ?
+
+# 4. What does type(local.mystery) say?
+4 = ?
+
+# 5. What does type(tomap(local.mixed)) say? Look at local.mixed.co2 inside it.
+5 = ?

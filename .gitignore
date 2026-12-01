@@ -1,0 +1,13 @@
+# Terraform working files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl
+crash.log
+# Files your rituals conjure
+quests/**/out/
+quests/02_memory_of_the_planet/00_*/memory.txt
+# Your progress & the built book
+quests/progress.txt
+book/book

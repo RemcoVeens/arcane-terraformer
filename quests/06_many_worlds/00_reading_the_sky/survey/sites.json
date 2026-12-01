@@ -1,0 +1,9 @@
+{
+  "surveyed_by": "Orbiter Hesperus",
+  "recommended": "Utopia Planitia",
+  "sites": [
+    { "name": "Jezero", "ice_tonnes": 42 },
+    { "name": "Gale", "ice_tonnes": 17 },
+    { "name": "Utopia Planitia", "ice_tonnes": 880 }
+  ]
+}
