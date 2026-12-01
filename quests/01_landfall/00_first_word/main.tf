@@ -7,5 +7,5 @@
 # Then run `just quest`.
 
 output "greeting" {
-  value = "TODO"
+  value = "Hello, Mars!"
 }

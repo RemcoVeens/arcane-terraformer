@@ -6,23 +6,19 @@
 # `just quest` after each fix and reading the error it gives you.
 
 output "colony_name" {
-  # TODO 1: strings use double quotes
-  value = 'Ares Prime'
+  value = "Ares Prime"
 }
 
 output "crew_size" {
-  # TODO 2: every argument is `name = value`
-  value 12
+  value = 12
 }
 
 output "oxygen_ok" {
-  # TODO 3: booleans are lowercase
-  value = True
+  value = true
 }
 
 output "crew" {
-  # TODO 4: a list needs commas between its items
-  value = ["Ilya" "Noor" "Tomas"]
+  value = ["Ilya", "Noor", "Tomas"]
 }
 
 output "supplies" {
@@ -30,4 +26,5 @@ output "supplies" {
     water = 400
     seeds = 37
   }
+}
 # TODO 5: something is missing at the end of this block

@@ -17,6 +17,11 @@ terraform {
 #   - filename        = "${path.module}/out/landing.log"
 #   - content         = "Day 1: the Order has landed on Mars.\n"
 #   - file_permission = "0640"
+resource "local_file" "landing_log" {
+  filename        = "${path.module}/out/landing.log"
+  content         = "Day 1: the Order has landed on Mars.\n"
+  file_permission = "0640"
+}
 
 
 # TODO 2: declare a second `local_file` named `notice` with
@@ -24,3 +29,7 @@ terraform {
 #   - content  = "Log kept at <the filename of landing_log>"
 #     Don't type the path again: *reference* the other resource's attribute
 #     inside the string with ${ ... }.
+resource "local_file" "notice" {
+  filename = "${path.module}/out/notice.txt"
+  content  = "Log kept at ${local_file.landing_log.filename}"
+}

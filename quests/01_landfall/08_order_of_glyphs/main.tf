@@ -7,20 +7,20 @@
 # Don't rewrite the ritual — only fix what the Engine points at.
 
 terraform {
-required_version = ">= 1.7"
-    required_providers {
-  local = {
-   source = "hashicorp/local"
-          version = "~> 2.5"
-        }
+  required_version = ">= 1.7"
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
   }
 }
 
 resource "local_file" "beacon" {
-     filename = "${path.module}/out/beacon.txt"
-  contnet = "beep... beep... beep...\n"
+  filename = "${path.module}/out/beacon.txt"
+  content  = "beep... beep... beep...\n"
 }
 
 output "beacon_file" {
-value = local_file.beacon.file_name
+  value = local_file.beacon.filename
 }

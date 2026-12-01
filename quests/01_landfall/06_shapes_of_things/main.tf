@@ -7,13 +7,13 @@
 variable "crew" {
   description = "Names of the crew. A name counts only once, however often it is written down."
   # TODO: a collection of strings in which duplicates disappear and order doesn't matter
-  type = any
+  type = set(string)
 }
 
 variable "supplies" {
   description = "Crates of each supply, by supply name."
   # TODO: a map whose values are all numbers
-  type = any
+  type = map(number)
 }
 
 variable "landing_site" {
@@ -23,7 +23,12 @@ variable "landing_site" {
   #   latitude  — number (required)
   #   longitude — number (required)
   #   elevation — number, OPTIONAL, defaulting to -2600
-  type = any
+  type = object({
+    name      = string
+    latitude  = number
+    longitude = number
+    elevation = optional(number, -2600)
+  })
 }
 
 output "crew_count" {

@@ -47,7 +47,7 @@ check_quest() {  # quest dir → exits 1 on failure
   echo "${B}⚔️  Quest $(label "$q")${N}   ${D}$q${N}"
   pushd "$q" >/dev/null
 
-  if ! out=$(terraform fmt -check -diff -recursive 2>&1); then
+  if ! out=$(terraform fmt -check -diff -recursive -no-color 2>&1); then
     if echo "$out" | grep -q 'Error:'; then fail "syntax — the Engine cannot even read this ritual" "$out"; fi
     fail "fmt — the glyphs are out of order. Run: terraform fmt -recursive" "$out"
   fi

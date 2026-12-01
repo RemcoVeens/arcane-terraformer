@@ -36,7 +36,17 @@ edit:
     q=$(scripts/quest.sh --current)
     [ -n "$q" ] || { echo "Every quest is complete."; exit 0; }
     echo "⚔️  Opening $q"
-    zed . $(find "$q" -maxdepth 2 \( -name '*.tf' -o -name '*.tftest.hcl' -o -name '*.tftpl' -o -name '*.tfvars' \) -not -path '*/.terraform/*' | sort)
+    files=$(find "$q" -maxdepth 2 \( -name '*.tf' -o -name '*.tftest.hcl' -o -name '*.tftpl' -o -name '*.tfvars' \) -not -path '*/.terraform/*' | sort)
+    # Focus main.tf, or the first file with a TODO if main.tf has none (e.g. chapter 7, where you write the tests).
+    focus="$q/main.tf"
+    if ! grep -q TODO "$focus" 2>/dev/null; then
+        todo=$(grep -l TODO $files 2>/dev/null | head -1 || true)
+        [ -n "$todo" ] && focus=$todo
+    fi
+    zed . $(echo "$files" | grep -vxF "$focus")
+    # A second call activates the quest file, so its tab ends up in front.
+    sleep 0.3
+    zed "$focus"
 
 # Cast a chapter project for real and look at what it made, e.g. `just play 1`
 play chapter:
@@ -59,3 +69,13 @@ unplay chapter:
     cd "$dir"
     args=(); [ -f play.tfvars ] && args+=(-var-file=play.tfvars)
     terraform destroy -auto-approve "${args[@]}"
+
+# Play the project of the chapter you're currently in
+play-current:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    q=$(scripts/quest.sh --current)
+    [ -n "$q" ] || q=$(ls -d quests/[0-9][0-9]_*/*_project_* | tail -1)
+    chapter=$(basename "$(dirname "$q")")
+    echo "🎮 Playing chapter $((10#${chapter:0:2}))"
+    just play "$((10#${chapter:0:2}))"

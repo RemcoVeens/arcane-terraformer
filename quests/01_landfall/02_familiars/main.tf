@@ -12,7 +12,22 @@
 #
 # After `just quest` passes, open `.terraform.lock.hcl` and look at what it recorded.
 
-resource "random_pet" "rover" {}
+terraform {
+  required_version = ">=1.7"
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
+    }
+  }
+}
+
+resource "random_pet" "rover" {
+}
 
 resource "local_file" "registration" {
   filename = "${path.module}/out/rover.txt"
