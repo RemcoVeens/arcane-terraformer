@@ -35,6 +35,9 @@ terraform {
 
 resource "random_id" "colony_seed" {
   byte_length = 8
+  lifecycle {
+    prevent_destroy = trua
+  }
 }
 
 resource "terraform_data" "reactor_core" {

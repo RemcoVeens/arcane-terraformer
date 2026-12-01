@@ -43,6 +43,9 @@ variable "drill_depth" {
 # the random provider pick a new name.
 resource "random_pet" "outpost" {
   length = 2
+  keepers = {
+    site = var.site
+  }
 }
 
 # TODO 2: fill in the drill rig.
@@ -50,6 +53,8 @@ resource "random_pet" "outpost" {
 #   - it must be REPLACED (new id) whenever var.site changes: use triggers_replace
 #   A new depth alone is just an update in place: same rig, same id.
 resource "terraform_data" "drill" {
+  input            = var.drill_depth
+  triggers_replace = var.site
 }
 
 resource "local_file" "plaque" {

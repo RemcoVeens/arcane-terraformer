@@ -36,6 +36,27 @@ locals {
 resource "random_pet" "keeper" {
   for_each = local.domes
 }
+moved {
+  from = random_pet.p1
+  to   = random_pet.keeper["north"]
+}
+moved {
+  from = random_pet.p2
+  to   = random_pet.keeper["south"]
+}
+moved {
+  from = local_file.dome_a
+  to   = local_file.dome["north"]
+}
+moved {
+  from = local_file.dome_b
+  to   = local_file.dome["south"]
+}
+moved {
+  from = terraform_data.thing
+  to   = terraform_data.beacon
+}
+
 
 resource "local_file" "dome" {
   for_each = local.domes

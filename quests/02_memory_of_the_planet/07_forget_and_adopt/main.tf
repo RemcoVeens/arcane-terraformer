@@ -32,9 +32,11 @@ resource "local_file" "registry" {
 #
 # TODO 1: replace this resource block with a `removed` block for
 #         local_file.old_relay, whose lifecycle says destroy = false.
-resource "local_file" "old_relay" {
-  filename = "${path.module}/out/relay/old_relay.txt"
-  content  = "The old relay, built by ${random_pet.relay.id}.\n"
+removed {
+  from = local_file.old_relay
+  lifecycle {
+    destroy = false
+  }
 }
 
 # The first settlers carved the dome access code by hand: R3dD0m3s
@@ -44,6 +46,10 @@ resource "local_file" "old_relay" {
 #         random_string.dome_code. (random_string's import id is the value.)
 #         Then run `terraform plan`: it should say "1 to import", and must not
 #         plan to replace it. Leave the arguments below as they are.
+import {
+  to = random_string.dome_code
+  id = "R3dD0m3s"
+}
 resource "random_string" "dome_code" {
   length = 8
 }

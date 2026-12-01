@@ -38,6 +38,9 @@ variable "reactor_model" {
 resource "local_file" "founding_stone" {
   filename = "${path.module}/out/founding_stone.txt"
   content  = "Founded under governor ${var.governor}.\n"
+  lifecycle {
+    ignore_changes = [content]
+  }
 }
 
 resource "terraform_data" "reactor" {
@@ -49,6 +52,9 @@ resource "terraform_data" "reactor" {
 # block with replace_triggered_by pointing at terraform_data.reactor.
 resource "random_id" "reactor_key" {
   byte_length = 8
+  lifecycle {
+    replace_triggered_by = [terraform_data.reactor]
+  }
 }
 
 output "stone" {

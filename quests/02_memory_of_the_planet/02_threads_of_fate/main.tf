@@ -37,7 +37,8 @@ resource "local_file" "census" {
 # TODO 1: there IS a value to follow here. Don't type the path a second time:
 # reference the census resource, and the Engine will see the thread by itself.
 data "local_file" "census_readback" {
-  filename = "${path.module}/out/census.txt"
+  filename   = "${path.module}/out/census.txt"
+  depends_on = [local_file.census]
 }
 
 # The ignition writes its log as a *side effect* (a provisioner runs a shell
@@ -58,7 +59,8 @@ resource "terraform_data" "ignition" {
 # TODO 2: here the dependency is hidden in a side effect. Tell the Engine
 # explicitly that this must wait for terraform_data.ignition.
 data "local_file" "ignition_log" {
-  filename = "${path.module}/out/ignition.log"
+  filename   = "${path.module}/out/ignition.log"
+  depends_on = [terraform_data.ignition]
 }
 
 resource "local_file" "report" {

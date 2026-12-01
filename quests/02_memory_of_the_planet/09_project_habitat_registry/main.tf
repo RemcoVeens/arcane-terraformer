@@ -34,46 +34,64 @@ terraform {
   }
 }
 
-resource "random_pet" "alpha_name" {
-  length = 2
+resource "random_pet" "name" {
+  for_each = var.habitats
+  length   = 2
 }
-
-resource "random_pet" "beta_name" {
-  length = 2
-}
-
-resource "random_pet" "gamma_name" {
-  length = 2
-}
-
-resource "local_file" "alpha" {
-  filename = "${path.module}/out/habitats/alpha.json"
+resource "local_file" "habitat" {
+  for_each = var.habitats
+  filename = "${path.module}/out/habitats/${each.key}.json"
   content = jsonencode({
-    name     = random_pet.alpha_name.id
-    biome    = "greenhouse"
-    capacity = 12
+    name     = random_pet.name[each.key].id
+    biome    = each.value.biome
+    capacity = each.value.capacity
   })
 }
 
-resource "local_file" "beta" {
-  filename = "${path.module}/out/habitats/beta.json"
-  content = jsonencode({
-    name     = random_pet.beta_name.id
-    biome    = "workshop"
-    capacity = 8
-  })
+moved {
+  from = random_password.key
+  to   = random_password.registry_key
 }
-
-resource "local_file" "gamma" {
-  filename = "${path.module}/out/habitats/gamma.json"
-  content = jsonencode({
-    name     = random_pet.gamma_name.id
-    biome    = "quarry"
-    capacity = 4
-  })
+moved {
+  from = random_pet.alpha_name
+  to   = random_pet.name["alpha"]
 }
-
-resource "random_password" "key" {
+moved {
+  from = random_pet.beta_name
+  to   = random_pet.name["beta"]
+}
+moved {
+  from = random_pet.delta_name
+  to   = random_pet.name["delta"]
+}
+moved {
+  from = local_file.alpha
+  to   = local_file.habitat["alpha"]
+}
+moved {
+  from = local_file.beta
+  to   = local_file.habitat["beta"]
+}
+removed {
+  from = random_pet.gamma_name
+  lifecycle {
+    destroy = false
+  }
+}
+removed {
+  from = local_file.gamma
+  lifecycle {
+    destroy = false
+  }
+}
+resource "random_password" "registry_key" {
   length  = 24
   special = false
+  lifecycle {
+    replace_triggered_by = [terraform_data.key_epoch]
+  }
+}
+
+resource "terraform_data" "key_epoch" {
+  input = var.key_epoch
 }

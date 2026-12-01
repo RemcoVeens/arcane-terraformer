@@ -34,16 +34,11 @@ terraform {
   }
 }
 
-resource "random_pet" "scribe" {
+resource "random_pet" "chronicler" {
   length = 3
 }
 
 resource "local_file" "chronicle" {
   filename = "${path.module}/out/chronicle.txt"
-  content  = "The chronicle of Mars, kept by ${random_pet.scribe.id}.\n"
-}
-
-resource "local_file" "draft" {
-  filename = "${path.module}/out/draft.txt"
-  content  = "Draft: the first winter was long.\n"
+  content  = "The chronicle of Mars, kept by ${random_pet.chronicler.id}.\n"
 }

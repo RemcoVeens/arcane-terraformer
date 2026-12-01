@@ -32,8 +32,11 @@ variable "design" {
 }
 
 resource "local_file" "shelter" {
-  filename = "${path.module}/out/shelter.txt"
+  filename = "${path.module}/out/shelter-${substr(sha1(var.design), 0, 8)}.txt"
   content  = "Shelter of design: ${var.design}\n"
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 output "shelter_path" {
