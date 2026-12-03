@@ -34,35 +34,35 @@ locals {
 # ── Your sorting ────────────────────────────────────────────────────────────
 locals {
   # TODO 1: both stations' gas lists joined into one list (6 items)
-  all_gases = null
+  all_gases = concat(local.jezero_gases, local.gale_gases)
   # TODO 2: all_gases without the duplicates (first occurrence wins)
-  unique_gases = null
+  unique_gases = distinct(local.all_gases)
   # TODO 3: how many unique gases?
-  gas_count = null
+  gas_count = length(local.unique_gases)
 
   # TODO 4: the names of the stations in sensors_by_station
-  stations = null
+  stations = keys(local.sensors_by_station)
   # TODO 5: every sensor of every station, in ONE flat list of strings
-  all_sensors = null
+  all_sensors = flatten(values(local.sensors_by_station))
 
   # TODO 6: base_calibration, overruled by field_calibration where both have a gas
-  calibration = null
+  calibration = merge(local.base_calibration, local.field_calibration)
   # TODO 7: the calibration factor for "ar" — and for "xe", which has none:
   #         then the factor is 1. Use the same function for both.
-  argon_factor = null
-  xenon_factor = null
+  argon_factor = lookup(local.calibration, "ar", 1)
+  xenon_factor = lookup(local.calibration, "xe", 1)
   # TODO 8: true if unique_gases contains "ch4"
-  measures_methane = null
+  measures_methane = contains(local.unique_gases, "ch4")
 
   # TODO 9: a map from station name to elevation, built from the two lists
-  elevation_of = null
+  elevation_of = zipmap(local.station_names, local.station_elevations)
 
   # TODO 10: Gale's last report — or "never" when it is null
-  gale_last_report = null
+  gale_last_report = coalesce(local.last_report.gale, "never")
   # TODO 11: Olympus's last report — it has no key at all in last_report, so
   #          reading it is an *error*. Turn that error into "unknown".
-  olympus_last_report = null
+  olympus_last_report = coalesce(lookup(local.last_report, "olympus", null), "unknown")
   # TODO 12: true if Olympus has a first sensor (sensors_by_station.olympus[0]
   #          can be evaluated without error), false otherwise
-  olympus_has_sensor = null
+  olympus_has_sensor = length(local.sensors_by_station.olympus) > 0
 }

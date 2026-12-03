@@ -36,15 +36,16 @@ variable "operator" {
 
 locals {
   # TODO 2: "seal the domes" when storm_level is 3 or more, "carry on" otherwise
-  orders = "TODO"
+  orders = var.storm_level >= 3 ? "seal the domes" : "carry on"
 
   # TODO 3: the operator's name — or "the Order" when no operator was given
-  signature = "TODO"
+  signature = var.operator != null ? var.operator : "the Order"
 }
 
 resource "local_file" "orders" {
-  filename = "${path.module}/out/orders.txt"
-  content  = "Storm level ${var.storm_level}: ${local.orders}.\nSigned, ${local.signature}.\n"
+  filename        = "${path.module}/out/orders.txt"
+  content         = "Storm level ${var.storm_level}: ${local.orders}.\nSigned, ${local.signature}.\n"
+  file_permission = var.restricted ? "0600" : null
 
   # TODO 4: when var.restricted is true, file_permission must be "0600".
   #   Otherwise, don't set it at all — leave it to the provider's default.
@@ -54,5 +55,5 @@ resource "local_file" "orders" {
 # TODO 1: fix this output. In a storm it lists the actions to take; in calm
 #   weather it should be an EMPTY LIST, not the string "none".
 output "actions" {
-  value = var.storm_level >= 3 ? ["seal the domes", "ground the rovers"] : "none"
+  value = var.storm_level >= 3 ? ["seal the domes", "ground the rovers"] : []
 }

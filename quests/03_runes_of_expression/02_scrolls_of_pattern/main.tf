@@ -48,5 +48,9 @@ variable "readings" {
 
 resource "local_file" "bulletin" {
   filename = "${path.module}/out/bulletin.txt"
-  content  = "TODO"
+  content = templatefile("${path.module}/templates/bulletin.tftpl", {
+    station  = var.station
+    sol      = var.sol
+    readings = var.readings
+  })
 }

@@ -3,17 +3,18 @@
 # the exact spacing don't matter.
 
 # 1. How many DIFFERENT names are in local.crew_log?   (hint: toset, length)
-1 = ?
+1 = 4
 
 # 2. What is the first element of tolist(toset(local.crew_log)) ?
-2 = ?
+2 = Ilya
 
 # 3. local.raw_pressures holds strings. What is their total, as a number?
 #    (try tonumber on one; then try sum on all of them — what happens?)
-3 = ?
+3 = 2435
 
 # 4. What does type(local.mystery) say?
-4 = ?
+4 = tuple([string,number,bool,])
+
 
 # 5. What does type(tomap(local.mixed)) say? Look at local.mixed.co2 inside it.
-5 = ?
+5 = map(string)

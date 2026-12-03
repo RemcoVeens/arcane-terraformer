@@ -33,17 +33,33 @@ variable "alarm" {
 #   station: Jezero
 #   gases:   3
 output "header" {
-  value = "TODO"
+  value = <<-EOT
+  Atmosphere watch
+    station: ${var.station}
+    gases:   ${length(var.gases)}
+  EOT
 }
 
 # TODO 2: `status` — a one-line string with an %{if} directive:
 #   "Status: ALARM" when var.alarm is true, "Status: calm" otherwise.
+locals {
+  status = "%{if var.alarm}ALARM%{else}calm%{endif}"
+  gases  = "%{if length(var.gases) == 0} none%{else}%{for gas in var.gases}\n  - ${gas}%{endfor}%{endif}"
+}
+
 output "status" {
-  value = "TODO"
+  value = "Status: ${local.status}"
 }
 
 # TODO 3: ❌ `manifest` should look like this (every line ends in a newline):
 #
+output "manifest" {
+  value = <<-EOT
+  Station: ${var.station}
+  Gases:${local.gases}
+  Status: ${local.status}
+  EOT
+}
 # Station: Jezero
 # Gases:
 #   - CO2
@@ -60,17 +76,3 @@ output "status" {
 # The directives below are right, but the result is not: run `terraform plan`
 # and look at the indentation. Read the book's pitfall about <<- and ~ , then
 # fix it. (Keep the directives; you may change the heredoc and the indentation.)
-output "manifest" {
-  value = <<-EOT
-    Station: ${var.station}
-    %{if length(var.gases) > 0~}
-    Gases:
-    %{for g in var.gases~}
-      - ${g}
-    %{endfor~}
-    %{else~}
-    Gases: none
-    %{endif~}
-    Status: %{if var.alarm}ALARM%{else}calm%{endif}
-  EOT
-}

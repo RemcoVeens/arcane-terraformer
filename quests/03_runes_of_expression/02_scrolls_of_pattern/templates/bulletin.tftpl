@@ -1,0 +1,5 @@
+=== Bulletin of ${station}, sol ${sol} ===
+%{ for gas, value in readings ~}
+${upper(gas)}: ${value}
+%{ endfor ~}
+=== end of bulletin ===

@@ -25,6 +25,12 @@ terraform {
     }
   }
 }
+locals {
+  slug    = lower(replace(var.colony, " ", "-"))
+  prefix  = "${local.slug}-sol-${var.sol}"
+  banner  = "[${upper(var.colony)} · SOL ${var.sol}]"
+  log_dir = "${path.module}/out"
+}
 
 variable "colony" {
   type    = string
@@ -37,16 +43,16 @@ variable "sol" {
 }
 
 resource "local_file" "pressure_log" {
-  filename = "${path.module}/out/${lower(replace(var.colony, " ", "-"))}-sol-${var.sol}-pressure.log"
-  content  = "[${upper(var.colony)} · SOL ${var.sol}] pressure log opened\n"
+  filename = "${local.log_dir}/${local.prefix}-pressure.log"
+  content  = "${local.banner} pressure log opened\n"
 }
 
 resource "local_file" "dust_log" {
-  filename = "${path.module}/out/${lower(replace(var.colony, " ", "-"))}-sol-${var.sol}-dust.log"
-  content  = "[${upper(var.colony)} · SOL ${var.sol}] dust log opened\n"
+  filename = "${local.log_dir}/${local.prefix}-dust.log"
+  content  = "${local.banner} dust log opened\n"
 }
 
 resource "local_file" "gas_log" {
-  filename = "${path.module}/out/${lower(replace(var.colony, " ", "_"))}-sol-${var.sol}-gas.log"
-  content  = "[${upper(var.colony)} · SOL ${var.sol}] gas log opened\n"
+  filename = "${local.log_dir}/${local.prefix}-gas.log"
+  content  = "${local.banner} gas log opened\n"
 }

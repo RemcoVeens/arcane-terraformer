@@ -21,11 +21,22 @@ terraform {
 
 locals {
   # TODO 1: stations — the distinct station names, sorted alphabetically
+  stations = sort(distinct(var.readings[*].station))
 
   # TODO 2: values_by_gas — gas => list of all its values (group with ...)
+  values_by_gas = { for r in var.readings : r.gas => r.value... }
 
   # TODO 3: stats — gas => { count, min, max, avg }, avg = the mean ROUNDED to
   #   two decimals (the book page says why, and how — there is no round()).
+  stats = {
+    for key, value in local.values_by_gas :
+    key => {
+      count = length(value)
+      min   = min(value...)
+      max   = max(value...)
+      avg   = tonumber(format("%.2f", sum(value) / length(value)))
+    }
+  }
 
   # TODO 4: alerts — a list of { station, gas, value, limit } for every reading
   #   whose value is ABOVE var.thresholds[its gas]. Gases without a threshold

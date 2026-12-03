@@ -31,21 +31,21 @@ variable "readings" {
 locals {
   # TODO 1: the station of every reading, in order (6 items, duplicates and
   #         all). Use a splat expression, not a for.
-  stations = null
+  stations = var.readings[*].station
 
   # TODO 2: a list of "station/gas" labels, e.g. "jezero/co2"
-  labels = null
+  labels = [for reading in var.readings : "${reading.station}/${reading.gas}"]
 
   # TODO 3: only the co2 values, as a list of numbers: [953, 961, 940]
-  co2_values = null
+  co2_values = [for reading in var.readings : reading.value if reading.gas == "co2"]
 
   # TODO 4: a MAP from "station/gas" to the value, e.g. "gale/ch4" => 12
-  by_key = null
+  by_key = { for reading in var.readings : "${reading.station}/${reading.gas}" => reading.value }
 
   # TODO 5: ❌ fix me — every gas should map to the LIST of its values:
   #         { ch4 = [12], co2 = [953, 961, 940], o2 = [1300, 1500] }
-  by_gas = { for r in var.readings : r.gas => r.value }
+  by_gas = { for r in var.readings : r.gas => r.value... }
 
   # TODO 6: for over a map: gas => how many readings it has (use by_gas)
-  readings_per_gas = null
+  readings_per_gas = { for key, value in local.by_gas : key => length(value) }
 }
