@@ -22,6 +22,10 @@ variable "dome_name" {
   # TODO 1: a validation block. A dome name is 3 to 20 characters: lowercase
   #         letters, digits and dashes, starting with a letter.
   #         e.g. "tharsis-2" ✓   "Tharsis" ✗   "th" ✗   "2-tharsis" ✗
+  validation {
+    condition     = can(regex("^[a-z][a-z0-9-]{2,19}$", var.dome_name))
+    error_message = "A dome name is 3 to 20 characters: lowercase letters, digits and dashes, starting with a letter."
+  }
 }
 
 variable "capacity" {
@@ -29,6 +33,18 @@ variable "capacity" {
   type        = number
   # TODO 2: a validation block: a WHOLE number from 1 to 500.
   #         (12.5 souls is not a thing.)
+  validation {
+    condition     = can(regex("^[0-9-]{1,3}", var.capacity))
+    error_message = "must be number"
+  }
+  validation {
+    condition     = 1 <= var.capacity && var.capacity <= 500
+    error_message = "need betweend 1 and 500"
+  }
+  validation {
+    condition     = floor(var.capacity) == var.capacity
+    error_message = "whole only"
+  }
 }
 
 variable "airlock_code" {
@@ -36,6 +52,11 @@ variable "airlock_code" {
   type        = string
   # TODO 3: keep it out of plans and logs (sensitive),
   #         and refuse codes shorter than 8 characters.
+  sensitive = true
+  validation {
+    condition     = length(var.airlock_code) >= 8
+    error_message = "airlock code needs to be more then 8"
+  }
 }
 
 variable "tags" {
@@ -44,6 +65,7 @@ variable "tags" {
   default     = {}
   # TODO 4: a caller who passes `tags = null` should get the default {},
   #         not null. (Try it before you fix it: the charter breaks.)
+  nullable = false
 }
 
 resource "local_file" "charter" {

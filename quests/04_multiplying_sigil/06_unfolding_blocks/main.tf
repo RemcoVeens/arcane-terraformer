@@ -45,22 +45,26 @@ variable "wards" {
   }
 }
 
+
 resource "docker_container" "dome" {
   name  = "dome-tharsis"
   image = "nginx:alpine"
+  dynamic "ports" {
+    for_each = var.airlocks
+    content {
+      internal = ports.value
+      external = ports.value + 10000
+    }
 
-  ports {
-    internal = 8080
-    external = 18080
+  }
+  dynamic "labels" {
+    for_each = var.wards
+    iterator = ward
+    content {
+      label = ward.key
+      value = ward.value
+    }
+
   }
 
-  ports {
-    internal = 8081
-    external = 18081
-  }
-
-  labels {
-    label = "order"
-    value = "arcane"
-  }
 }

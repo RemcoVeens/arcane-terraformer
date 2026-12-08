@@ -27,9 +27,20 @@ variable "habitat_count" {
 #   The first habitat has index 0, so its file is habitat-0.txt and its
 #   content says "Habitat 1 of 3".
 
+resource "local_file" "habitat" {
+  count    = var.habitat_count
+  filename = "${path.module}/out/habitat-${count.index}.txt"
+  content  = "Habitat ${count.index + 1} of ${var.habitat_count}\n"
+}
 
 # TODO 2: output `first_habitat` — the filename of the FIRST habitat.
+output "first_habitat" {
+  value = local_file.habitat[0].filename
+}
 
 
 # TODO 3: output `all_habitats` — a list of the filenames of ALL habitats, in order.
 #   (One short expression does it: the splat.)
+output "all_habitats" {
+  value = local_file.habitat[*].filename
+}

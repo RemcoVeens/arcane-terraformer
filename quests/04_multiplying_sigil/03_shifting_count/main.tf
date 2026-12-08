@@ -31,12 +31,25 @@ variable "domes" {
 }
 
 resource "local_file" "dome" {
-  count = length(var.domes)
+  for_each = toset(var.domes)
 
-  filename = "${path.module}/out/${var.domes[count.index]}.txt"
-  content  = "Dome ${var.domes[count.index]} stands.\n"
+  filename = "${path.module}/out/${each.value}.txt"
+  content  = "Dome ${each.value} stands.\n"
 }
 
 output "dome_files" {
   value = [for d in local_file.dome : d.filename]
+}
+
+moved {
+  from = local_file.dome[0]
+  to   = local_file.dome["olympus"]
+}
+moved {
+  from = local_file.dome[1]
+  to   = local_file.dome["tharsis"]
+}
+moved {
+  from = local_file.dome[2]
+  to   = local_file.dome["utopia"]
 }

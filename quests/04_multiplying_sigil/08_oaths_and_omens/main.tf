@@ -44,6 +44,10 @@ resource "random_integer" "oxygen_output" {
   lifecycle {
     # TODO 2: a postcondition: the plant's result (use `self`) must be at least
     #         local.oxygen_need. Say both numbers in the error_message.
+    postcondition {
+      condition     = self.result >= local.oxygen_need
+      error_message = "The plant produces ${self.result} kg/day, but the colony needs ${local.oxygen_need}."
+    }
   }
 }
 
@@ -53,9 +57,20 @@ resource "local_file" "plant" {
 
   lifecycle {
     # TODO 1: a precondition: the plant is rated for at most 60 colonists.
+    precondition {
+      condition     = var.colonists < 60
+      error_message = "the plant is rated for at most 60 colonists"
+    }
   }
 }
 
 # TODO 3: a check block named `oxygen_margin` with an assert: the output should
 #         be at least 1.5 × local.oxygen_need. When it isn't, the Engine must
 #         WARN and carry on — a thin margin is an omen, not a disaster.
+check "oxygen_margin" {
+  assert {
+    condition     = local.oxygen_need * 1.5 <= random_integer.oxygen_output.result
+    error_message = "${random_integer.oxygen_output.result} is less then ${1.5 * local.oxygen_need}"
+  }
+
+}

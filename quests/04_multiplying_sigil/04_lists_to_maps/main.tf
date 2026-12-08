@@ -33,12 +33,12 @@ locals {
   # TODO 1: turn var.crew into a MAP keyed by each crew member's name,
   #         whose values are the whole crew objects:
   #           { ilya = { name = "ilya", role = "commander", dome = "olympus" }, noor = {...}, ... }
-  crew_by_name = {}
+  crew_by_name = { for c in var.crew : c.name => c }
 }
 
 resource "local_file" "quarters" {
   # TODO 2: use the map from TODO 1 instead.
-  for_each = var.crew
+  for_each = local.crew_by_name
 
   filename = "${path.module}/out/quarters-${each.key}.txt"
   content  = "${each.value.name}, ${each.value.role}, sleeps in ${each.value.dome}.\n"
@@ -47,3 +47,6 @@ resource "local_file" "quarters" {
 # TODO 3: output `dome_rosters` — for every dome, the list of names of the crew
 #         who sleep there:  { olympus = ["ilya", "tomas"], tharsis = ["noor"] }
 #         Two crew members share a dome: you'll need the grouping mode `...`
+output "dome_rosters" {
+  value = { for c in var.crew : c.dome => c.name... }
+}

@@ -44,6 +44,15 @@ resource "random_pet" "keeper" {
 #                 e.g. "brave-otter keeps olympus (alpine).\n"
 #   Hint: here each.value is a whole random_pet object. The biome is in var.domes.
 
+resource "local_file" "commission" {
+  for_each = random_pet.keeper
+  filename = "${path.module}/out/commission-${each.key}.txt"
+  content  = "${each.value.id} keeps ${each.key} (${var.domes[each.key].biome}).\n"
+}
 
 # TODO 2: output `keepers` — a map from dome name to keeper name:
 #           { olympus = "brave-otter", utopia = "calm-heron" }
+
+output "keepers" {
+  value = { for dome, pet in random_pet.keeper : dome => pet.id }
+}
