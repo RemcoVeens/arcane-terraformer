@@ -21,7 +21,9 @@ terraform {
 
 locals {
   # TODO 1: stations — the distinct station names, sorted alphabetically
-  stations = sort(distinct(var.readings[*].station))
+  summary_path = "${path.module}/out/summary.json"
+  report_path  = "${path.module}/out/atmosphere-report.md"
+  stations     = sort(distinct(var.readings[*].station))
 
   # TODO 2: values_by_gas — gas => list of all its values (group with ...)
   values_by_gas = { for r in var.readings : r.gas => r.value... }
@@ -41,11 +43,38 @@ locals {
   # TODO 4: alerts — a list of { station, gas, value, limit } for every reading
   #   whose value is ABOVE var.thresholds[its gas]. Gases without a threshold
   #   never alert (and must not cause an error).
+  alerts = [for r in var.readings : {
+    station = r.station,
+    gas     = r.gas,
+    value   = r.value,
+    limit   = var.thresholds[r.gas]
+  } if contains(keys(var.thresholds), r.gas) && r.value > var.thresholds[r.gas]]
 }
 
 # TODO 5: local_file "report" → out/atmosphere-report.md, rendered from
 #   templates/report.md.tftpl (create it!) with the variables
 #   colony, sol, stations, stats and alerts.
+resource "local_file" "report" {
+  filename = local.report_path
+  content = templatefile("${path.module}/templates/report.md.tftpl", {
+    colony   = var.colony
+    sol      = var.sol
+    stations = local.stations
+    stats    = local.stats
+    alerts   = local.alerts
+    }
+  )
+}
 
 # TODO 6: local_file "summary" → out/summary.json, the JSON encoding of
 #   { colony, sol, stations, gases = <stats>, alerts }
+resource "local_file" "summary" {
+  filename = local.summary_path
+  content = jsonencode({
+    colony   = var.colony
+    sol      = var.sol
+    stations = local.stations
+    gases    = local.stats
+    alerts   = local.alerts
+  })
+}

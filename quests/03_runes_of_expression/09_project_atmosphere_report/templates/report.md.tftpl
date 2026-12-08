@@ -1,0 +1,17 @@
+# Atmosphere Report — ${colony}, sol ${sol}
+Stations: ${join(", ", stations)}
+## Gases
+%{for k, stat in stats ~}
+- ${upper(k)}: avg ${format("%.2f", stat.avg)} · min ${stat.min} · max ${stat.max} · ${stat.count} %{if stat.count >1 ~}
+readings
+%{else~}
+reading%{endif}
+%{endfor ~}
+## Alerts
+%{if length(alerts) == 0 }
+All clear. The air holds.
+%{else ~}
+%{for alarm in alerts ~}
+- ⚠️ ${alarm.station}: ${upper(alarm.gas)} at ${alarm.value} (limit ${alarm.limit})
+%{endfor ~}
+%{endif ~}
